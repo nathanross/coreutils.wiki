@@ -7,9 +7,9 @@ This is a proposed set of process changes for tracking, communicating, and expir
 * (Goal B) Making it easier for existing developers to know who to confer with to make sure they are not repeating work someone else is already doing
 * (Goal C) Use the claims system to incentivize would-be developers to stick around and do development
 
-## Proposed changes
+# Proposed changes
 
-### Expire claims
+## Expire claims
 
 #### Define timeout period(s) for a utility claim.
 
@@ -40,7 +40,7 @@ To have correct knowledge about the current state of existing claims, it helps t
 
 A spreadsheet would also allow for the automation of expiration calculations to quickly make visible which claim issues need notification for renewal, and which claims have expired entirely and should have their issue deleted.
 
-### Communicate claims
+## Communicate claims
 
 #### Provide an automatically generated/generatable snapshot or export of this table (both claimed and currently unclaimed utilities) in lieu of the TODO list on README.md. 
 
@@ -48,7 +48,7 @@ We could provide, for example, a location of an image which is an automatically 
 
 In keeping with the purpose of the TODO section, we could also include a column on this table indicating roughly how feature complete each utility is.
 
-### Encourage retention through claims
+## Encourage retention through claims
 
 At least 75% of claimants never even get started on the work. That means 75% of the time someone has been interested in working on a utility, only to see someone else has reserved that, that other person is never going to develop it. 
 
