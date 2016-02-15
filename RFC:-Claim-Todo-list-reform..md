@@ -54,7 +54,7 @@ At least 75% of claimants never even get started on the work. That means 75% of 
 
 It also means that there are developers who come to this project with the intent of doing development, but who never make the leap into actually doing it.
 
-#### Require a pull request to be made and merged that improves the utility for a claim to be made.
+#### To claim a utility, a user must make a pull request on that utility that improves it (and state they want to claim it)
 
 * Once a developer has made the first step of getting a pull request merged, doing it again will seem normal and not be so intimidating.
 * Filters out claimants who will not even make a minor pull request, preventing them from holding up someone else from taking the lead on development for months.
