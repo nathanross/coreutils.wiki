@@ -1,4 +1,4 @@
-This is a proposed process for determining, communicating, and expiring claims. It is motivated by the following goals.
+This is a proposed process for tracking, communicating, and expiring claims and encouraging development through claims. It is motivated by the following goals.
 
 * (Goal A) Making it easier for making it easier for new developers to get in the driver seat of the utility of their choice.
 * (Goal B) Making it easier for existing developers to know who to confer with to make sure they are not repeating work someone else is already doing
@@ -29,8 +29,30 @@ This advances Goal A by making it possible for new users to immediately determin
 
 If the developer has done some development in a fork they've made, a note can be made of this on the wiki.
 
+## Track claims
+
+### Use a spreadsheet to track the time distance since a claimant's last contribution
+
+To have correct knowledge about the current state of existing claims, it helps to have a spreadsheet. This is because it is impossible to see from issue last-update date alone when the user last took action in regard to a claim (e.g. they may have made pull requests or lots of development in their fork of coreutils). 
+
+A spreadsheet would also allow for the automation of expiration calculations to quickly make visible which claim issues need notification for renewal, and which claims have expired entirely and should have their issue deleted.
+
 ## Communicate claims
 
-### Instead of a To-do list in the main README, provide a table that indicates claimant and progress
+### Provide an automatically generated/generatable snapshot or export of this table (both claimed and currently unclaimed utilities) in lieu of the TODO list on README.md. 
 
-e.g. an alphabetical table of utilities, whether there is a driving developer (and who it is), and how much development has been done on it.
+We could provide, for example, a location of an image which is an automatically updated screenshot of a sheet on the spreadsheet.
+
+In keeping with the purpose of the TODO section, we could also include a column on this table indicating roughly how feature complete each utility is.
+
+## Encourage development through claims
+
+### Require a pull request to be made and merged that improves the utility for a claim to be made.
+
+* Once a developer has made the first step of getting a pull request merged, doing it again will seem normal and not be so intimidating.
+* Filters out claimants who will not even make a minor pull request, preventing them from holding up someone else from taking the lead on development for months.
+* Builds investment for claimants; once they have made that first commit, they feel like they are a part of the project and are doing good work on it.
+
+Beneath the "Todo" table we could have text along the lines of "want to be the key developer for a utility? Just make a pull request improving that utility and say you'd like to be key developer! See the Contributing document for more details on how to do this"
+
+Once a pull request like this has been received or merged, either the new developer gets to, or an existing developer does, make the "implement/maintain {utility}" issue notifying others of their status as current key developer/ maintainer on the utility.
