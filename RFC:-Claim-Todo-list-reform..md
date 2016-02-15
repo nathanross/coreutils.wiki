@@ -50,11 +50,11 @@ In keeping with the purpose of the TODO section, we could also include a column 
 
 ## Encourage retention through claims
 
-At least 75% of claimants never even get started on the work. That means 75% of the time someone has been interested in working on a utility, only to see someone else has reserved that, that other person is never going to develop it. 
+At least 75% of claimants never even get started on the work. Two implications of that are:
+* 75% of the time someone has been interested in working on a utility, only to see someone else has reserved that, that other person is never going to develop it. 
+* ~75% of developers who come to this project with the intent of doing development never make the leap into actually doing it.
 
-It also means that there are developers who come to this project with the intent of doing development, but who never make the leap into actually doing it.
-
-#### To claim a utility, a user must make a pull request on that utility that improves it (and state they want to claim it)
+#### To claim a utility, a user must make a small pull request on that utility that improves it (and state they want to claim it)
 
 * Once a developer has made the first step of getting a pull request merged, doing it again will seem normal and not be so intimidating.
 * Filters out claimants who will not even make a minor pull request, preventing them from holding up someone else from taking the lead on development for months.
