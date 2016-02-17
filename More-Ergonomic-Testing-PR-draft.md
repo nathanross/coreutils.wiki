@@ -47,7 +47,8 @@ Specialized use cases is where these features really shine, because it means you
 #### Stdin and args
 ```rust
     let (_, ucmd) = testing(UTIL_NAME);
-    let result = ucmd.arg("-T").run_piped_stdin("\t");
+    let result = ucmd.arg("-T")
+                     .run_piped_stdin("\t");
    
     assert!(result.success);
     assert_empty_stderr!(result);
