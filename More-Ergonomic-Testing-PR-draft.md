@@ -30,14 +30,14 @@ ucmd.args(vec!["%b", "\\\\"])
 #### Before (with convenience functions)
 
 ```rust
-    expect_successful_stdout(vec!["%b", "\\\\"], "\\");
+    expect_stdout(vec!["%b", "\\\\"], "\\");
 ```
 
 #### After (with convenience functions)
-As you can see, it doesn't always quite keep up. But the idea is to make it a small enough difference that using the same conventions across different test files is not so painful.
+As you can see, it doesn't quite keep up. But the idea is to make it a small enough difference that using the same conventions across different test files is not so painful.
 
 ```rust
-    ucmd().arg(vec!["%b", "\\\\"]).succeeds().stdout_only("\\");
+    uc().arg(vec!["%b", "\\\\"]).succeeds().stdout_only("\\");
 ```
 
 ### Specialized use cases
