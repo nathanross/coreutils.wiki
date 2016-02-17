@@ -1,0 +1,89 @@
+## Summary
+
+A set of additional convenience functions, and one breaking change, to the testing utility module to make testing more ergonomic, and more consistent across tests (e.g. avoiding the possibility of each test class developing their own convenience functions that does basically the same things but may have minor differences).
+
+The ergonomic jumps here are made from the repetition that we know we will generally be making assertions on the result of this command we are running, rather than another variable. And because this command helper is only being run in a test context, we know already when using it that we will be making assertions.
+
+## General use case
+
+In the general use case, there are benefits in the sense that most of what we are asserting is very standardized, so if we can standardize around a particular name (rather than having differently named convenience functions) we can correctly understand what is being asserted, without jumping around the file, while still having tests that are very quickly readable and easily comparable.
+
+#### Before:
+```rust
+let (_, mut ucmd) = testing(UTIL_NAME);
+let result = ucmd.args(vec!["%b", "\\\\"])
+                 .run();
+
+assert_no_error!(result);
+assert_empty_stderr!(result);
+assert!(result.stdout == "\\")
+```
+
+#### After:
+```rust
+let (_, ucmd) = testing(UTIL_NAME);
+ucmd.args(vec!["%b", "\\\\"])
+    .succeeds()
+    .stdout_only("\\");
+```
+
+#### Before (with convenience functions)
+
+```rust
+    expect_stdout(vec!["%b", "\\\\"], "\\");
+```
+
+#### After (with convenience functions)
+As you can see, it doesn't always quite keep up. But the idea is to make it a small enough difference that using the same conventions across different test files is not so painful.
+
+```rust
+    ucmd().arg(vec!["%b", "\\\\"]).succeeds().stdout_only("\\");
+```
+
+### Specialized use cases
+
+Specialized use cases is where these features really shine, because it means you can have terse functions that require varying input formats (stdin? stdin+args? args?) and output behavior in many different places without having to write additional, convenience functions in each module for each combination.
+
+#### Stdin and args
+```rust
+   let (_, ucmd) = testing(UTIL_NAME);
+   let result = ucmd.arg("-T").run_piped_stdin("\t");
+   
+   assert_no_error!(result);
+   assert_empty_stderr!(result);
+   assert!(result.stdout.trim_right() == "^I")
+```
+vs
+```rust
+    ucmd.arg("-T")
+        .piped_in("\t")
+        .succeeds()
+        .stdout_only("^I");
+```
+
+#### failure, standard error, and standard output
+```rust
+   let result = ucmd.arg("'a%f'")
+                    .arg("4.1a3")
+                    .run();
+   
+   assert!(!result.success);
+   assert!(result.stderr.trim_right() == expected_stderr);
+   assert!(result.stdout.trim_right() == expected_stdout);
+```
+vs
+```rust
+    ucmd.arg("'a%f'")
+        .arg("4.1a3")
+        .fails()
+        .stderr_is(expected_stderr)
+        .stdout_is(expected_stdout);
+```
+
+### Breaking change
+
+To allow storing the stdin value before running forces (afaik, if anyone can come up with a way around this let me know) a choice between piped_in accepting vec<u8> and sized [u8, T] arrays, and using lifetimes to store them, or just moving in a str or unsized vec<u8> or string. 
+
+For principle of least surprise between run_piped_in and piped_in's args, I changed run_piped_ins' signature as well, and changed situations where a size array was passed in. There were about around a dozen calls using sized arrays in the tests directory.
+
+This may result in technically slower tests, but I don't think in the range of noticability within the forseeable future.
