@@ -34,7 +34,7 @@ ucmd.args(vec!["%b", "\\\\"])
 ```
 
 #### After (with module-level convenience function)
-As you can see, it doesn't quite keep up. But the idea is to have brevity that's close without needing to write/maintain multiple convenience functions per module for different input and assertion configurations within.
+As you can see, it doesn't quite keep up. But the idea is to achieve brevity that's always at least close without needing to write/maintain multiple convenience functions per module for different input and assertion configurations.
 
 ```rust
     uc().arg(vec!["%b", "\\\\"]).succeeds().stdout_only("\\");
