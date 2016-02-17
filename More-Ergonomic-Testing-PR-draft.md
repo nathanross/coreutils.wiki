@@ -46,15 +46,16 @@ Specialized use cases is where these features really shine, because it means you
 
 #### Stdin and args
 ```rust
-   let (_, ucmd) = testing(UTIL_NAME);
-   let result = ucmd.arg("-T").run_piped_stdin("\t");
+    let (_, ucmd) = testing(UTIL_NAME);
+    let result = ucmd.arg("-T").run_piped_stdin("\t");
    
-   assert!(result.success);
-   assert_empty_stderr!(result);
-   assert!(result.stdout.trim_right() == "^I")
+    assert!(result.success);
+    assert_empty_stderr!(result);
+    assert!(result.stdout.trim_right() == "^I")
 ```
 vs
 ```rust
+    let (_, ucmd) = testing(UTIL_NAME);
     ucmd.arg("-T")
         .piped_in("\t")
         .succeeds()
@@ -63,16 +64,18 @@ vs
 
 #### failure, standard error, and standard output
 ```rust
-   let result = ucmd.arg("'a%f'")
-                    .arg("4.1a3")
-                    .run();
+    let (_, ucmd) = testing(UTIL_NAME);
+    let result = ucmd.arg("'a%f'")
+                     .arg("4.1a3")
+                     .run();
    
-   assert!(!result.success);
-   assert!(result.stderr.trim_right() == expected_stderr);
-   assert!(result.stdout.trim_right() == expected_stdout);
+    assert!(!result.success);
+    assert!(result.stderr.trim_right() == expected_stderr);
+    assert!(result.stdout.trim_right() == expected_stdout);
 ```
 vs
 ```rust
+    let (_, ucmd) = testing(UTIL_NAME);
     ucmd.arg("'a%f'")
         .arg("4.1a3")
         .fails()
