@@ -87,6 +87,7 @@ vs
 ### Breaking change
 
 To allow storing the stdin value before running, forces a choice in the storing function (afaik, if anyone can come up with a way around this let me know) between accepting by zero-copy either a
+
 1. a vec<u8> and sized [u8, T] arrays through a reference stored in a struct field with a lifetime, 
 2. a moved in unsized vec<u8> or anything with Into<vec<u8>> (like &str, String). 
 
