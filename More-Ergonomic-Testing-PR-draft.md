@@ -33,7 +33,7 @@ ucmd.args(vec!["%b", "\\\\"])
     is_success_stdout_only(vec!["%b", "\\\\"], "\\");
 ```
 
-#### After (with convenience functions)
+#### After (with convenience function)
 As you can see, it doesn't quite keep up. But the idea is to make it a small enough difference that using the same conventions across different test files is not so painful.
 
 ```rust
