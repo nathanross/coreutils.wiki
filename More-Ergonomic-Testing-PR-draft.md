@@ -74,6 +74,9 @@ Specialized use cases is where these features really shine, because it means you
         .stdout_is(expected_stdout);
 ```
 #### Convenience functions:
+
+by convenience functions, I mean here testing of very common use cases in a very brief way limited to that use case.
+
 ##### Before (with module-level convenience functions)
 
 This clocks in at 72 characters and still communicates exactly what it's checking. 
@@ -94,10 +97,14 @@ But it takes even longer to discern which string is stdin, stdout, and an argume
 ```
 
 ##### After (with module-level convenience macro)
-As you can see, it's not always shorter than convenience functions - this is 76 characters long. But the idea is to achieve brevity that, when not better, is always at least close without needing to write/maintain multiple convenience functions per module for different input and assertion configurations.
+
+As you can see, it's not always shorter than convenience functions - this is 76 characters long. But the 
+idea is to achieve brevity that, when not better, is always at least close without needing to write/maintain multiple convenience functions per module for different input and assertion configurations.
+
+I'm identifying this as a convenience macro because it's only usable in situations where if you make use of the fixtures temporary directory it's only during the utility call.
 
 ```rust
-    ucmd!("-n", "-T").piped_in(":\t").succeeds().stdout_only("    1\t:^T");
+    ucmd!("-n", "-T").piped_in(":\t")succeeds().stdout_only("    1\t:^T");
 ```
 
 ### Breaking change
