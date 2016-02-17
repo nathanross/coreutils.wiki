@@ -34,7 +34,7 @@ ucmd.args(vec!["%b", "\\\\"])
 ```
 
 #### After (with convenience function)
-As you can see, it doesn't quite keep up. But the idea is to make it a small enough difference that using the same conventions across different test files is not so painful.
+As you can see, it doesn't quite keep up. But the idea is to have brevity that's close without needing to write/maintain multiple convenience functions per module for different input and assertion configurations within.
 
 ```rust
     uc().arg(vec!["%b", "\\\\"]).succeeds().stdout_only("\\");
