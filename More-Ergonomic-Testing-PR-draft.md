@@ -82,7 +82,11 @@ vs
 
 ### Breaking change
 
-To allow storing the stdin value before running forces (afaik, if anyone can come up with a way around this let me know) a choice between piped_in accepting vec<u8> and sized [u8, T] arrays, and using lifetimes to store them, or just moving in a str or unsized vec<u8> or string. 
+To allow storing the stdin value before running, forces a choice in the storing function (afaik, if anyone can come up with a way around this let me know) between accepting by zero-copy either a
+1. a vec<u8> and sized [u8, T] arrays through a reference stored in a struct field with a lifetime, 
+2. a moved in unsized vec<u8> or anything with Into<vec<u8>> (like &str, String). 
+
+I fell on the side of option two because option one made the util.rs code more complex and less readable due to the lifetime specifier. But if you'd like, I'm happy to revise this PR towards option one.
 
 For principle of least surprise between run_piped_in and piped_in's args, I changed run_piped_ins' signature as well, and changed situations where a size array was passed in. There were about around a dozen calls using sized arrays in the tests directory.
 
