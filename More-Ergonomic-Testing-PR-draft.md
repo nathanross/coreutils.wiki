@@ -94,7 +94,7 @@ But it takes even longer to discern which string is stdin, stdout, and an argume
 ```
 
 ##### After (with module-level convenience macro)
-As you can see, it doesn't quite keep up - this is 76 characters long. But the idea is to achieve brevity that, when not better, is always at least close without needing to write/maintain multiple convenience functions per module for different input and assertion configurations.
+As you can see, it's not always shorter than convenience functions - this is 76 characters long. But the idea is to achieve brevity that, when not better, is always at least close without needing to write/maintain multiple convenience functions per module for different input and assertion configurations.
 
 ```rust
     ucmd!("-n", "-T").piped_in(":\t").succeeds().stdout_only("    1\t:^T");
