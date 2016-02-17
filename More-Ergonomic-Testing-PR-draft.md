@@ -30,7 +30,7 @@ ucmd.args(vec!["%b", "\\\\"])
 #### Before (with convenience functions)
 
 ```rust
-    expect_stdout(vec!["%b", "\\\\"], "\\");
+    expect_successful_stdout(vec!["%b", "\\\\"], "\\");
 ```
 
 #### After (with convenience functions)
