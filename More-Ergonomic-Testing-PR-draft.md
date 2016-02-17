@@ -101,11 +101,11 @@ But it takes even longer to discern which string is stdin, stdout, and an argume
 As you can see, it's not always shorter than convenience functions - this is 76 characters long. But the 
 idea is to achieve brevity that, when not better, is always at least close without needing to write/maintain multiple convenience functions per module for different input and assertion configurations.
 
-I'm identifying this as a convenience macro because it's only usable in situations where if you make use of the fixtures temporary directory it's only during the utility call.
-
 ```rust
     ucmd!("-n", "-T").piped_in(":\t")succeeds().stdout_only("    1\t:^T");
 ```
+
+I'm identifying this as a convenience macro because it's only usable in situations where if you make use of the fixtures temporary directory it's only during the utility call.
 
 ### Breaking change
 
