@@ -14,7 +14,7 @@ let (_, mut ucmd) = testing(UTIL_NAME);
 let result = ucmd.args(vec!["%b", "\\\\"])
                  .run();
 
-assert_no_error!(result);
+assert!(result.success);
 assert_empty_stderr!(result);
 assert!(result.stdout == "\\")
 ```
@@ -49,7 +49,7 @@ Specialized use cases is where these features really shine, because it means you
    let (_, ucmd) = testing(UTIL_NAME);
    let result = ucmd.arg("-T").run_piped_stdin("\t");
    
-   assert_no_error!(result);
+   assert!(result.success);
    assert_empty_stderr!(result);
    assert!(result.stdout.trim_right() == "^I")
 ```
