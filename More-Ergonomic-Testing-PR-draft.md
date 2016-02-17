@@ -27,13 +27,13 @@ ucmd.args(vec!["%b", "\\\\"])
     .stdout_only("\\");
 ```
 
-#### Before (with convenience functions)
+#### Before (with module-level convenience functions)
 
 ```rust
     is_success_stdout_only(vec!["%b", "\\\\"], "\\");
 ```
 
-#### After (with convenience function)
+#### After (with module-level convenience function)
 As you can see, it doesn't quite keep up. But the idea is to have brevity that's close without needing to write/maintain multiple convenience functions per module for different input and assertion configurations within.
 
 ```rust
