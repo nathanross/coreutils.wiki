@@ -8,7 +8,7 @@ The ergonomic jumps here are made from the repetition that we know we will gener
 
 In the general use case, there are benefits in the sense that most of what we are asserting is very standardized, so if we can standardize around a particular name (rather than having differently named convenience functions) we can correctly understand what is being asserted, without jumping around the file, while still having tests that are very quickly readable and easily comparable.
 
-#### Before:
+##### Before:
 ```rust
 let (_, mut ucmd) = testing(UTIL_NAME);
 let result = ucmd.args(vec!["%b", "\\\\"])
@@ -19,7 +19,7 @@ assert_empty_stderr!(result);
 assert!(result.stdout == "\\")
 ```
 
-#### After:
+##### After:
 ```rust
 let (_, ucmd) = testing(UTIL_NAME);
 ucmd.args(vec!["%b", "\\\\"])
@@ -27,24 +27,12 @@ ucmd.args(vec!["%b", "\\\\"])
     .stdout_only("\\");
 ```
 
-#### Before (with module-level convenience functions)
-
-```rust
-    is_success_stdout_only(vec!["%b", "\\\\"], "\\");
-```
-
-#### After (with module-level convenience function)
-As you can see, it doesn't quite keep up. But the idea is to achieve brevity that, when not better, is always at least close without needing to write/maintain multiple convenience functions per module for different input and assertion configurations.
-
-```rust
-    uc().arg(vec!["%b", "\\\\"]).succeeds().stdout_only("\\");
-```
-
 ### Specialized use cases
 
 Specialized use cases is where these features really shine, because it means you can have terse functions that require varying input formats (stdin? stdin+args? args?) and output behavior in many different places without having to write additional, convenience functions in each module for each combination.
 
 #### Stdin and args
+##### Before:
 ```rust
     let (_, ucmd) = testing(UTIL_NAME);
     let result = ucmd.arg("-T")
@@ -54,7 +42,8 @@ Specialized use cases is where these features really shine, because it means you
     assert_empty_stderr!(result);
     assert!(result.stdout.trim_right() == "^I")
 ```
-vs
+
+##### After:
 ```rust
     let (_, ucmd) = testing(UTIL_NAME);
     ucmd.arg("-T")
@@ -64,6 +53,7 @@ vs
 ```
 
 #### failure, standard error, and standard output
+##### Before:
 ```rust
     let (_, ucmd) = testing(UTIL_NAME);
     let result = ucmd.arg("'a%f'")
@@ -74,7 +64,7 @@ vs
     assert!(result.stderr.trim_right() == expected_stderr);
     assert!(result.stdout.trim_right() == expected_stdout);
 ```
-vs
+##### After:
 ```rust
     let (_, ucmd) = testing(UTIL_NAME);
     ucmd.arg("'a%f'")
@@ -82,6 +72,32 @@ vs
         .fails()
         .stderr_is(expected_stderr)
         .stdout_is(expected_stdout);
+```
+#### Convenience functions:
+##### Before (with module-level convenience functions)
+
+This clocks in at 72 characters and still communicates exactly what it's checking. 
+It takes a second to figure out which is supposed to be stdin and which is supposed to be stdout.
+
+```rust
+    piped_in_success_stdout_only(vec!["-n", "-T"],":\t", "    1\t:^T");
+```
+
+
+##### Before (with module-level convenience macro)
+
+This clocks in at 62 characters and still communicates exactly what it's *asserting*. 
+But it takes even longer to discern which string is stdin, stdout, and an argument.
+
+```
+    piped_in_success_stdout_only!("    1\t:^T",":\t", "-n", "-T");
+```
+
+##### After (with module-level convenience macro)
+As you can see, it doesn't quite keep up - this is 76 characters long. But the idea is to achieve brevity that, when not better, is always at least close without needing to write/maintain multiple convenience functions per module for different input and assertion configurations.
+
+```rust
+    ucmd!("-n", "-T").piped_in(":\t").succeeds().stdout_only("    1\t:^T");
 ```
 
 ### Breaking change
