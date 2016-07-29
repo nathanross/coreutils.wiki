@@ -10,5 +10,6 @@ ucmd.arg(...).succeeds().stdout_only(...)
 
 after
 ```rust
-scene_of(UTIL_NAME).ucmd().arg(...).succeeds().stdout_only(...)
+scene_of(UTIL_NAME).ucmd()
+    .arg(...).succeeds().stdout_only(...)
 ```
