@@ -5,10 +5,10 @@ This pull request changes the default testing approach to be the use of TestSet 
 before
 ```rust
 let (_, mut ucmd) = testing(UTIL_NAME)
-ucmd.arg(...
+ucmd.arg(...).succeeds().stdout_only(...)
 ```
 
 after
 ```rust
-scene_of(UTIL_NAME).ucmd().arg(...
+scene_of(UTIL_NAME).ucmd().arg(...).succeeds().stdout_only(...)
 ```
