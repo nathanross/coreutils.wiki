@@ -39,7 +39,8 @@ Now both simple and complex tests reuse much more of their approach, one which c
 ```rust
 #[test]
 fn test_my_simple_test() {
-    scene_of(UTIL_NAME).ucmd().arg(...).succeeds().stdout_only_fixture("abc.txt");
+    scene_of(UTIL_NAME).ucmd()
+        .arg(...).succeeds().stdout_only_fixture("abc.txt");
 }
 
 #[test]
