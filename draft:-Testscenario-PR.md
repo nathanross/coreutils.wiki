@@ -1,4 +1,12 @@
-This pull request changes the default testing approach to be the use of TestSet directly (now called TestScenario) instead of indirectly retrieving an AtPath and Ucommand instance. This offers the following advantages:
+This pull request changes the conventional approach for
+
+ * beginning tests 
+ * and using fixtures as arguments, stdin, or comparison points in tests (necessary for additional consistency for beginning tests)
+
+The goal of this commit is two-fold:
+
+ * remove boilerplate needed for each test via convenience functions defined by convention, making it viable to create single-line tests without use of convenience functions that are idiosyncratic to each module.
+ * greater semantic clarity about the relation between TestScenario, AtPath, and UCommand without having to read util.rs
 
 ## Readability through consistent, intuitive semantics
 
