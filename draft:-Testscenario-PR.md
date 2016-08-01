@@ -53,24 +53,39 @@ fn test_something() {
 before
 ```rust
 #[test]
-fn test_something() {
-    let (at, mut ucmd) = testing(UTIL_NAME)
-    ucmd.arg(at.read("abc.txt"))
-        .pipe_in(at.read("def.txt"))
-        .succeeds()
-        .stdout_only(at.read("ghi.txt"));
+fn test_one() {
+    let (at, mut ucmd) = testing(UTIL_NAME);
+    ucmd.arg(at.read("abc.txt")).succeeds().stdout_only("foobar");
+}
+
+#[test]
+fn test_two() {
+    let (at, mut ucmd) = testing(UTIL_NAME);
+    ucmd.pipe_in(at.read("abc.txt")).succeeds().stdout_only("foobar");
+}
+
+#[test]
+fn test_three() {
+    let (at, mut ucmd) = testing(UTIL_NAME);
+    ucmd.arg("woof").succeeds().stdout_only(at.read("bark.txt"));
 }
 ```
 
 after
 ```rust
 #[test]
-fn test_something() {
-    new_ucmd()
-        .arg_fixture("abc.txt")
-        .pipe_in_fixture("def.txt")
-        .succeeds()
-        .stdout_only_fixture("ghi.txt");
+fn test_one() {
+    new_ucmd().arg_fixture("abc.txt").succeeds().stdout_only("foobar");
+}
+
+#[test]
+fn test_two() {
+    new_ucmd().pipe_in_fixture("abc.txt").succeeds().stdout_only("foobar");
+}
+
+#[test]
+fn test_three() {
+    new_ucmd().arg("woof").succeeds().stdout_only_fixture("bark.txt");
 }
 ```
 
