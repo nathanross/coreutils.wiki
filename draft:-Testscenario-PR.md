@@ -9,17 +9,17 @@ The goal of this commit is two-fold:
 
 ### Changes
 
-Individual integration test functions are updated
+Updates to integration test functions
 
- * to use proposed conventional approach to beginning tests where possible
- * to use new convenience functions for using fixtures as arguments, stdin, or comparison points in tests (to enable use of main conventional approach to beginning tests)
- * to use new semantic struct and function names for TestScenario
+ * use proposed conventional approach to beginning tests where possible
+ * use new convenience functions for using fixtures as arguments, stdin, or comparison points in tests (to enable use of main, conventional, single-line approach to beginning tests)
+ * use new semantic struct and function names for TestScenario
 
-Integration test modules are updated
+Updates to integration test modules
 
- * to add, as used, the proposed conventional module-level convenience functions
+ * add, as used, the proposed conventional module-level convenience functions
 
-```test/common/util.rs``` is updated to
+Updates to ```test/common/util.rs```
 
  * rename TestSet to be more semantically clear - in turn also changing its name and name of its instances in tests.
  * create convenience functions for semantic clarity and proposed conventional fixture approach
@@ -27,9 +27,9 @@ Integration test modules are updated
 
 # Details
 
-### Reduce test boilerplate via project-wide conventions
+### Updates to integration test functions
 
-Through the new conventional function ```new_ucmd()```, which can be called without use of a declaration, boilerplate can be removed across individual test cases. 
+**Example: use proposed conventional approach to beginning tests where possible**
 
 before
 ```rust
@@ -46,6 +46,32 @@ after
 fn test_something() {
     new_ucmd()
         .arg(...).succeeds().stdout_only(...);
+}
+```
+
+**Example: use new convenience functions for using fixtures as arguments, stdin, or comparison points in tests** (to enable use of main, conventional, single-line approach to beginning tests)
+
+before
+```rust
+#[test]
+fn test_something() {
+    let (at, mut ucmd) = testing(UTIL_NAME)
+    ucmd.arg(at.read("abc.txt"))
+        .pipe_in(at.read("def.txt"))
+        .succeeds()
+        .stdout_only(at.read("ghi.txt"));
+}
+```
+
+after
+```rust
+#[test]
+fn test_something() {
+    new_ucmd()
+        .arg_fixture("abc.txt")
+        .pipe_in_fixture("def.txt")
+        .succeeds()
+        .stdout_only_fixture("ghi.txt");
 }
 ```
 
