@@ -177,9 +177,9 @@ impl UCommand {
 
 ### How does this make tests shorter if the number of lines in this commit has increased.
 
-This commit results in an average test character length decrease of 5% (supporting data below; doesn't count whitespace, doesn't count length of functions the test calls). There are some upfront costs to this change, which amortized over our current tests makes the effective character length across util.rs and all test modules decrease around 2%. But we can expect that number to approach 5% as we add more tests.
+This commit results in an average test character length decrease of at least 5% (supporting data below; doesn't count whitespace, doesn't count length of functions the test calls). There are some upfront costs to this change, which amortized over our current tests makes the effective character length across util.rs and all test modules decrease around 2%. But we can expect that number to approach the average test length percentage decrease as we add more tests.
 
-However, it will probably be even more, as most current tests use the wordy old assert format (this was not changed as part of this commit), but as we transition to chained format we can expect to see this character difference being a greater percentage of the average test's length.
+I say "at least" above, because the average test length decrease from this will probably be even more in time. Most current tests use the wordy old assert format (this was not changed as part of this commit), but as we transition to chained format we can expect to see this character difference being a greater percentage of the average test's length.
 
 ***supporting data***
 
