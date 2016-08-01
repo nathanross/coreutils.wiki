@@ -5,7 +5,7 @@ This pull request changes the conventional approach for
 
 The goal of this commit is two-fold:
 
- * remove boilerplate needed for each test via convenience functions defined by convention, making it viable to create single-line tests without use of convenience functions that are idiosyncratic to each module.
+ * define a conventional module-level convenience function that makes single line-tests viable (as an alternative to convenience functions that are idiosyncratic to each module.)
  * greater semantic clarity about the relation between TestScenario, AtPath, and UCommand without having to read util.rs
 
 ## Readability through consistent, intuitive semantics
