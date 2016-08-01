@@ -145,25 +145,28 @@ fn at_and_ucmd() -> (AtPath, UCommand) {
 
 ```rust
 impl CommandResult {
-
-    /// like stdout_is(...), but the expected value is the contents of the fixture at the specified path
+    ...
+    /// like stdout_is(...), but expects the contents of the file at the provided relative path
     pub fn stdout_is_fixture<T: AsRef<OsStr>>(&self, file_rel_path: T) -> Box<&CmdResult> { ... }
 
-    /// like stdout_only(...), but the expected value is the contents of the fixture at the specified path
-    pub fn stdout_only_fixture<T: AsRef<OsStr>>(&self, file_rel_path: T) -> Box<&CmdResult> { ... }
-
-    /// like stderr_is(...), but the expected value is the contents of the fixture at the specified path
+    /// like stderr_is(...), but expects the contents of the file at the provided relative path
     pub fn stderr_is_fixture<T: AsRef<OsStr>>(&self, file_rel_path: T) -> Box<&CmdResult> { ... }
 
-    /// like stderr_only(...), but the expected value is the contents of the fixture at the specified path
+    /// like stdout_only(...), but expects the contents of the file at the provided relative path
+    pub fn stdout_only_fixture<T: AsRef<OsStr>>(&self, file_rel_path: T) -> Box<&CmdResult> { ... }
+
+    /// like stderr_only(...), but expects the contents of the file at the provided relative path
     pub fn stderr_only_fixture<T: AsRef<OsStr>>(&self, file_rel_path: T) -> Box<&CmdResult> { ... }
+
+    ...
 }
 
 impl UCommand {
-    /// like arg(...), but the contents are drawn from the fixture at the specified path
+    ...
+    /// like arg(...), but uses the contents of the file at the provided relative path as the argument
     pub fn arg_fixture<S: AsRef<OsStr>>(&mut self, file_rel_path: S) -> Box<&mut UCommand> { ... }
 
-    /// like pipe in, but the contents are drawn from the fixture at the specified path
+    /// like pipe_in(...), but uses the contents of the file at the provided relative path as the piped in data
     pub fn pipe_in_fixture<S: AsRef<OsStr>>(&mut self, file_rel_path: S) -> Box<&mut UCommand> { ... }
     ...
 }
@@ -172,9 +175,15 @@ impl UCommand {
 
 # Addressing likely questions
 
-### You say this is supposed to allow for shorter tests, but the number of lines has increased.
+### How does this make tests shorter if the number of lines in this commit has increased.
 
-* overall the code is more dry. running
+This commit results in an average test character length decrease of 5% (supporting data below; doesn't count whitespace, doesn't count length of functions the test calls). There are some upfront costs to this change, which amortized over our current tests makes the effective character length across util.rs and all test modules decrease around 2%. But we can expect that number to approach 5% as we add more tests.
+
+However, it will probably be even more, as most current tests use the wordy old assert format (this was not changed as part of this commit), but as we transition to chained format we can expect to see this character difference being a greater percentage of the average test's length.
+
+***supporting data***
+
+running the following
 
 ```bash
 alias count="sed -r 's/\s//g' | wc -m"
@@ -192,14 +201,12 @@ after
 164858 total
 ```
 
-Additional context necessary to understand the savings going forward is that 6000 of the characters added are the upfront addition of util.rs convenience functions and module-level convenience functions*. Meaning the amount of code that was in individual tests has been reduced around 8,700 characters. This means that every time we add new tests, it will take 5% less characters than it would otherwise.
+the data about the upfront costs that cause this gap to be only around 2% is extracted from the following:
 
-However, even 5% is relatively pessimistic as most current tests use the wordy old assert format (this was not changed as part of this commit), but as we transition to chained format we can expect to see this difference be a greater percentage of the average test's length.
-
-* 
-evidence
  * ```cat tests/common/util.rs | count```: difference: ~1500
  * ```grep -ihA2 'fn new_ucmd' tests/*.rs | grep -vi '\-\-' | count```: ~2500
  * ```grep -ihA4 'fn at_and' tests/*.rs | grep -vi '\-\-' | count```: ~2000
+
+In other words the amount of code that was in individual tests has been reduced around 8,700 characters, but this difference has been offset by 6000 upfront costs to add these convenience functions in most of the modules where applicable. This means that on average, new tests that are added will take 5% less characters thanthey would otherwise.
 
 The reason this does not translate into line length is because when modifying existing tests, I made only the changes necessary to use the new format and avoided unnecessary stylistic changes. So for example, most lines of ```let (_, mut ucmd) = testing(UTIL_NAME);``` have been replaced with just ```new_ucmd()``` 
