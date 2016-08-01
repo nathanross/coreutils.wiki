@@ -1,13 +1,13 @@
 # Summary
 
-## Motivation
+### Motivation
 
 The goal of this commit is two-fold:
 
  * **Reduce test boilerplate via project-wide conventions** - define a conventional module-level convenience function that makes single-line, <100 char tests viable without the use of convenience functions that are idiosyncratic to each test module.
  * **Improve readability through greater semantic clarity** - greater semantic clarity about the relation between TestScenario, AtPath, and UCommand without having to read util.rs
 
-## Changes
+### Changes
 
 This pull request changes the conventional approach within different testcases for
 
@@ -22,7 +22,7 @@ the pull request also updates ```test/common/util.rs``` to
 
 # Details
 
-## Reduce test boilerplate via project-wide conventions
+### Reduce test boilerplate via project-wide conventions
 
 Through the new conventional function ```new_ucmd()```, which can be called without use of a declaration, boilerplate can be removed across individual test cases. 
 
