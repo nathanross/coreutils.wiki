@@ -139,7 +139,7 @@ fn at_and_ucmd() -> (AtPath, UCommand) {
 
 ### Updates to test/common/util.rs
 
-* ```TestSet``` is now ```TestScenario``` to better reflect its purpose, of setting up a scenario of a default environment with the provided fixtures for which commands will run in.
+* ```TestSet``` is now ```TestScenario``` to better reflect its purpose, of setting up a scenario of a default environment with the provided fixtures for which commands will run in. For consistency with other references to instantiating ucmd, its method ```util_cmd``` is now ```ucmd``` and its method ```util_cmd_keepenv``` is now ```ucmd_keepenv```.
 
 * The following fixture convenience functions have been added:
 
@@ -170,8 +170,36 @@ impl UCommand {
 ```
 * The following obsoleted convenience functions have been removed: ```testing(...)```, ```testset_and_ucommand(...)```
 
-#### Minor points
+# Addressing likely questions
 
-* Most of the savings here are in line length. You will notice the actual line number count has not decreased much by this commit. This is because when modifying existing tests to use TestScenario directly, I made only the changes necessary to use the new format and did not make any stylistic changes.
+### You say this is supposed to allow for shorter tests, but the number of lines has increased.
 
-* For a number of tests which only asserted against stdout (not, for example, asserting an empty stderr, or a success status), the assertion density has not increased by this change. This is because in the new syntax, the decrease from the new ```scene_of``` and ```ucmd``` functions is counterbalanced by using the new chaining syntax (without yet taking full advantage of its assertion density) which it is more agreeable to. When assertions are ultimately added for success code and stderr (by changing ```run()``` to ```succeeds()``` and ```stdout_is(...)``` to ```stdout_only(...)``` there will be a much higher assertion density.
+* overall the code is more dry. running
+
+```bash
+alias count="sed -r 's/\s//g' | wc -m"
+cat tests/test_*.rs tests/common/util.rs | count
+```
+
+results in the following for before the commit and after:
+before
+```
+167555 total
+```
+
+after
+```
+164858 total
+```
+
+Additional context necessary to understand the savings going forward is that 6000 of the characters added are the upfront addition of util.rs convenience functions and module-level convenience functions*. Meaning the amount of code that was in individual tests has been reduced around 8,700 characters. This means that every time we add new tests, it will take 5% less characters than it would otherwise.
+
+However, even 5% is relatively pessimistic as most current tests use the wordy old assert format (this was not changed as part of this commit), but as we transition to chained format we can expect to see this difference be a greater percentage of the average test's length.
+
+* 
+evidence
+ * ```cat tests/common/util.rs | count```: difference: ~1500
+ * ```grep -ihA2 'fn new_ucmd' tests/*.rs | grep -vi '\-\-' | count```: ~2500
+ * ```grep -ihA4 'fn at_and' tests/*.rs | grep -vi '\-\-' | count```: ~2000
+
+The reason this does not translate into line length is because when modifying existing tests, I made only the changes necessary to use the new format and avoided unnecessary stylistic changes. So for example, most lines of ```let (_, mut ucmd) = testing(UTIL_NAME);``` have been replaced with just ```new_ucmd()``` 
