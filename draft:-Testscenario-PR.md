@@ -91,6 +91,8 @@ fn test_three() {
 
 **Example: use new semantic struct, function, and instance names for TestScenario**
 
+As a reminder, the main use for binding the TestScenario within the test function is if the test is going to be executing more than one command (including commands that are the utility and those that are not)
+
 before
 ```rust
 #[test]
@@ -134,6 +136,39 @@ fn at_and_ucmd() -> (AtPath, UCommand) {
     (ts.fixtures, ucmd)
 }
 ```
+
+### Updates to test/common/util.rs
+
+* ```TestSet``` is now ```TestScenario``` to better reflect its purpose, of setting up a scenario of a default environment with the provided fixtures for which commands will run in.
+
+* The following fixture convenience functions have been added:
+
+```rust
+impl CommandResult {
+
+    /// like stdout_is(...), but the expected value is the contents of the fixture at the specified path
+    pub fn stdout_is_fixture<T: AsRef<OsStr>>(&self, file_rel_path: T) -> Box<&CmdResult> { ... }
+
+    /// like stdout_only(...), but the expected value is the contents of the fixture at the specified path
+    pub fn stdout_only_fixture<T: AsRef<OsStr>>(&self, file_rel_path: T) -> Box<&CmdResult> { ... }
+
+    /// like stderr_is(...), but the expected value is the contents of the fixture at the specified path
+    pub fn stderr_is_fixture<T: AsRef<OsStr>>(&self, file_rel_path: T) -> Box<&CmdResult> { ... }
+
+    /// like stderr_only(...), but the expected value is the contents of the fixture at the specified path
+    pub fn stderr_only_fixture<T: AsRef<OsStr>>(&self, file_rel_path: T) -> Box<&CmdResult> { ... }
+}
+
+impl UCommand {
+    /// like arg(...), but the contents are drawn from the fixture at the specified path
+    pub fn arg_fixture<S: AsRef<OsStr>>(&mut self, file_rel_path: S) -> Box<&mut UCommand> { ... }
+
+    /// like pipe in, but the contents are drawn from the fixture at the specified path
+    pub fn pipe_in_fixture<S: AsRef<OsStr>>(&mut self, file_rel_path: S) -> Box<&mut UCommand> { ... }
+    ...
+}
+```
+* The following obsoleted convenience functions have been removed: ```testing(...)```, ```testset_and_ucommand(...)```
 
 #### Minor points
 
