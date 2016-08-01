@@ -9,12 +9,17 @@ The goal of this commit is two-fold:
 
 ### Changes
 
-This pull request changes the conventional approach within different testcases for
+Individual integration test functions are updated
 
- * beginning tests 
- * and using fixtures as arguments, stdin, or comparison points in tests (necessary for additional consistency for beginning tests)
+ * to use proposed conventional approach to beginning tests where possible
+ * to use new convenience functions for using fixtures as arguments, stdin, or comparison points in tests (to enable use of main conventional approach to beginning tests)
+ * to use new semantic struct and function names for TestScenario
 
-the pull request also updates ```test/common/util.rs``` to
+Integration test modules are updated
+
+ * to add, as used, the proposed conventional module-level convenience functions
+
+```test/common/util.rs``` is updated to
 
  * rename TestSet to be more semantically clear - in turn also changing its name and name of its instances in tests.
  * create convenience functions for semantic clarity and proposed conventional fixture approach
