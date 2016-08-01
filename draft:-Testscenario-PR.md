@@ -2,14 +2,14 @@
 
 ### Motivation
 
-The goal of this commit is two-fold:
+The goal of this commit is to, through a group of intertwined changes:
 
  * **Reduce test boilerplate via project-wide conventions** - define a conventional module-level convenience function that makes single-line, <100 char tests viable without the use of convenience functions that are idiosyncratic to each test module.
  * **Improve readability through greater semantic clarity** - greater semantic clarity about the relation between TestScenario, AtPath, and UCommand without having to read util.rs
 
 ### Changes
 
-Updates to integration test functions
+Updates to individual integration tests
 
  * use proposed conventional approach to beginning tests where possible
  * use new convenience functions for using fixtures as arguments, stdin, or comparison points in tests (to enable use of main, conventional, single-line approach to beginning tests)
@@ -44,8 +44,7 @@ after
 ```rust
 #[test]
 fn test_something() {
-    new_ucmd()
-        .arg(...).succeeds().stdout_only(...);
+    new_ucmd().arg(...).succeeds().stdout_only(...);
 }
 ```
 
@@ -75,7 +74,7 @@ fn test_something() {
 }
 ```
 
- * use new semantic struct, function, and instance names for TestScenario
+**Example: use new semantic struct, function, and instance names for TestScenario**
 
 before
 ```rust
@@ -94,6 +93,30 @@ fn test_something() {
     let scene = TestScenario::new(UTIL_NAME);
     scene.ucmd().arg(...)...
     ...
+}
+```
+
+### Updates to integration test modules
+
+**proposed conventional module-level convenience functions**
+
+In the same way that UTIL_NAME is a module-level convention, these functions build on that avoid each test in the module having to reference both UTIL_NAME and a convenience function.
+
+if you use this function in a module which doesn't have this already defined, you would just copy this function below the ```UTIL_NAME``` declaration. If you can use either this module-level convenience function or the following module-level convenience function, use this one as, besides being more ubiquitous, it removes the need for a ```let```, two bindings, and an equal sign (as well as character length elsewhere).
+
+```rust
+fn new_ucmd() -> UCommand {
+    TestScenario::new(UTIL_NAME).ucmd()
+}
+```
+
+Even with the new fixture convenience functions seen above, certain utilities's tests (those which deal with file modification, filesystem attributes reading/modification, etc) will still want an AtPath instance to be available without a lot of boilerplate, and for these functions a conventional module-level convenience function is also available. Just copy and paste under the ```UTIL_NAME``` declaration if needed and not present.
+
+```rust
+fn at_and_ucmd() -> (AtPath, UCommand) {
+    let ts = TestScenario::new(UTIL_NAME);
+    let ucmd = ts.ucmd();
+    (ts.fixtures, ucmd)
 }
 ```
 
