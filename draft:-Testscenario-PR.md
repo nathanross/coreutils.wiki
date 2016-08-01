@@ -13,7 +13,7 @@ Updates to integration test functions
 
  * use proposed conventional approach to beginning tests where possible
  * use new convenience functions for using fixtures as arguments, stdin, or comparison points in tests (to enable use of main, conventional, single-line approach to beginning tests)
- * use new semantic struct and function names for TestScenario
+ * use new semantic struct, function, and instance names for TestScenario
 
 Updates to integration test modules
 
@@ -25,7 +25,7 @@ Updates to ```test/common/util.rs```
  * create convenience functions for semantic clarity and proposed conventional fixture approach
  * delete convenience functions obsoleted by proposed conventional method for beginning tests
 
-# Details
+# Changes
 
 ### Updates to integration test functions
 
@@ -72,6 +72,28 @@ fn test_something() {
         .pipe_in_fixture("def.txt")
         .succeeds()
         .stdout_only_fixture("ghi.txt");
+}
+```
+
+ * use new semantic struct, function, and instance names for TestScenario
+
+before
+```rust
+#[test]
+fn test_something() {
+    let ts = TestSet::new(UTIL_NAME);
+    ts.util_cmd().arg(...)...
+    ...
+}
+```
+
+after
+```rust
+#[test]
+fn test_something() {
+    let scene = TestScenario::new(UTIL_NAME);
+    scene.ucmd().arg(...)...
+    ...
 }
 ```
 
