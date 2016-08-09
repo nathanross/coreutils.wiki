@@ -2,7 +2,7 @@ This is a heavily-opinionated RfC, it contains and proposes convergence around a
 
 # The purpose of this guideline is to ensure a consistent and maximally useful longhelp for users of uutils.
 
-## defaulting to alphabetical ordering of longhelp is philosophically, and effectively, hostile towards the typical use of the command.
+## defaulting to alphabetical ordering of longhelp is philosophically, and effectively, hostile towards the typical end-user and typical use case of the command. It is  hostile to anyone who does not use the command frequently.
 
 The typical *nix utility manual, or longhelp, is, as references go, not designed to help the typical user quickly review related options for a command. It is a reference designed for one purpose: reading other peoples' use of the command. It is optimized, for example, for seeing `cat -E`, wondering what "E" does, then quickly looking it up.
 
